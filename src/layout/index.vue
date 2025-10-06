@@ -545,18 +545,33 @@ const reset = () => {
   updateEffect(cardData.value.effect);
 };
 
+// 将DataURL转化为File
+const dataURLtoFile = (dataUrl, fileName) => {
+  let arr = dataUrl.split(",");
+  let mime = arr[0].match(/:(.*?);/)[1];
+  let bstr = atob(arr[1]);
+  let n = bstr.length;
+  let u8arr = new Uint8Array(n);
+  while (n--) {
+    u8arr[n] = bstr.charCodeAt(n);
+  }
+  return new File([u8arr], fileName, { type: mime });
+};
+
 // 导出图片
 const download = () => {
   try {
     const imgUrl = covercardRef.value.toDataURL("image/png");
+    const file = dataURLtoFile(imgUrl, cardData.value.name);
     const a = document.createElement("a");
-    a.href = imgUrl;
-    a.download = name.value;
+    a.download = cardData.value.name;
+    a.href = URL.createObjectURL(file);
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    console.log("下载完成");
+    URL.revokeObjectURL(file);
   } catch (e) {
+    console.log(e);
     message.error(e.message);
   }
 };
