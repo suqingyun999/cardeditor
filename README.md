@@ -1,5 +1,5 @@
-## 浣溪沙
+## 卡牌制作器
 
-基于 Electron 的桌面代办小应用
+基于 Electron + Vue3.0 + Vite + NaiveUI的桌面小工具
 
-技术：Electron + Vue + Vite + NaiveUI
+
